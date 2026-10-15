@@ -30,7 +30,6 @@ export default NextAuth({
 
       if (session.user) session.user.email = token.email
 
-      console.log('session', session)
       return Promise.resolve(session)
     },
     async jwt({ token, user }) {
@@ -47,7 +46,6 @@ export default NextAuth({
   jwt: {
     secret: process.env.JWT_SECRET,
     async encode({ secret, token, maxAge }) {
-      console.log('In the otken', { secret, token, maxAge })
       if(!token){
         throw new Error('Token Not found')
       }

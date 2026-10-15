@@ -33,8 +33,8 @@ import { pathProps } from '../utils/navigation'
 import { useProjectName } from '../utils/hooks/useProjectName'
 import { Wrapper } from './Wrapper'
 
-// import IconDark from '/public/svg/icon-dark.svg'
-// import IconLight from '/public/svg/icon-light.svg'
+import IconDark from '/public/svg/icon-dark.svg'
+import IconLight from '/public/svg/icon-light.svg'
 
 import type { Route } from '../utils/types'
 
@@ -90,17 +90,20 @@ const SignInNavigation = () => {
 }
 
 const LoggedInNavigation = ({ routes }: { routes?: Array<Route> }) => {
+  const { colorMode } = useColorMode()
   const { data } = useSession()
   const router = useRouter()
 
-  // const icons = {
-  //   light: IconDark,
-  //   dark: IconLight,
-  // }
+  const icons = {
+    light: IconDark,
+    dark: IconLight,
+  }
 
   const bg = useColorModeValue('white', 'black')
 
-  // const Icon = icons[colorMode]
+  const Icon = icons[colorMode]
+
+  console.log('here', Icon)
 
   const { slug } = router.query ?? {}
 
@@ -115,7 +118,9 @@ const LoggedInNavigation = ({ routes }: { routes?: Array<Route> }) => {
           <Breadcrumb spacing="6" display="flex" alignItems="center" maxW="90%" isTruncated>
             <BreadcrumbItem>
               <Link href="/">
-                <a>{/* <Icon height="20" /> */}</a>
+                <a>
+                  <img src={'/public/svg/icon-dark.svg'} height="20" />
+                </a>
               </Link>
             </BreadcrumbItem>
 
@@ -145,13 +150,12 @@ const LoggedInNavigation = ({ routes }: { routes?: Array<Route> }) => {
 }
 
 const UserPopOver = () => {
-  const {data} = useSession()
+  const { data } = useSession()
   const { colorMode } = useColorMode()
   const color = { light: 'black', dark: 'white' }
   const bg = { dark: 'black', light: 'liteWhite' }
 
-  const userIdentification =
-    data?.user?.name !== 'null' ? data?.user?.name : data?.user?.email
+  const userIdentification = data?.user?.name !== 'null' ? data?.user?.name : data?.user?.email
 
   return (
     <Popover>

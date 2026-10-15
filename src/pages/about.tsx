@@ -69,7 +69,6 @@ export const getStaticProps: GetStaticProps = async () => {
     })
     data.projectCount = response?.projects_aggregate?.aggregate?.count ?? 0
   } catch (error) {
-    console.error(error)
     data.projectCount = 0
   }
 
@@ -83,7 +82,6 @@ export const getStaticProps: GetStaticProps = async () => {
 
     data.todosCount = response?.todo_aggregate?.aggregate?.count ?? 0
   } catch (error) {
-    console.error(error)
     data.completedTodosCount = 0
     data.todosCount = 0
   }
